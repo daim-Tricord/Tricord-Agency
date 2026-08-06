@@ -1,0 +1,6 @@
+{
+  "name": "Tricord Agency",
+  "description": "Tricord Agency website - built on integrity, serving digital, travel, insurance, financial, and support needs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Fallback: Strict default-deny rule for any unmatched paths or collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Connection Test Collection (App Startup Ping)
+    match /test/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Posts Collection (Blog / Insights Articles)
+    match /posts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Categories Collection
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // FAQs Collection
+    match /faqs/{faqId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Media Assets Collection (Media & Uploads Library)
+    match /media_assets/{assetId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Users Collection (User & Author Profiles)
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Inquiries Collection (Contact Form Submissions)
+    match /inquiries/{inquiryId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Newsletter Subscriptions Collection
+    match /newsletter_subscriptions/{subscriptionId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+  }
+}
+
